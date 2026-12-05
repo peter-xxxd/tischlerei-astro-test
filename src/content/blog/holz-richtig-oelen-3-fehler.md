@@ -1,6 +1,6 @@
 ---
 title: 'Holz richtig ölen: 3 Fehler'
-date: yyyy-12-Sa
+date: 2026-12-05
 draft: true
 ---
 
