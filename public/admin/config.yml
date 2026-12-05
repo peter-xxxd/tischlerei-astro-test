@@ -1,0 +1,81 @@
+backend:
+  name: github
+  repo: peter-xxxd/tischlerei-astro-test
+  branch: main
+
+# Bilder landen in public/bilder und werden als /bilder/<datei> gespeichert
+media_folder: public/bilder
+public_folder: /bilder
+
+locale: de
+site_url: https://peter-xxxd.github.io/tischlerei-astro-test/
+display_url: https://peter-xxxd.github.io/tischlerei-astro-test/
+
+collections:
+  - name: startseite
+    label: Startseite (Titelbild)
+    files:
+      - name: startseite
+        label: Titelbild der Startseite
+        file: src/content/startseite/startseite.json
+        fields:
+          - name: titelbild
+            label: Titelbild
+            widget: image
+          - name: titelbild_alt
+            label: Bildbeschreibung (für Sehbehinderte und Google)
+            widget: string
+
+  - name: leistungen
+    label: Leistungen und Preise
+    label_singular: Leistung
+    folder: src/content/leistungen
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{reihenfolge}}. {{title}} ({{preis}})"
+    sortable_fields: [reihenfolge, title]
+    fields:
+      - name: title
+        label: Name der Leistung
+        widget: string
+      - name: preis
+        label: Preis (z. B. ab 2.650 €)
+        widget: string
+      - name: reihenfolge
+        label: Reihenfolge auf der Seite (1 = ganz oben)
+        widget: number
+        value_type: int
+        min: 1
+      - name: body
+        label: Beschreibung
+        widget: markdown
+
+  - name: blog
+    label: Blogbeiträge
+    label_singular: Blogbeitrag
+    folder: src/content/blog
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - name: title
+        label: Titel
+        widget: string
+      - name: date
+        label: Datum
+        widget: datetime
+        time_format: false
+        date_format: "yyyy-MM-dd"
+        format: "yyyy-MM-dd"
+      - name: draft
+        label: Entwurf (an = noch nicht öffentlich, aus = veröffentlicht)
+        widget: boolean
+        default: true
+      - name: body
+        label: Text
+        widget: markdown

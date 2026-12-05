@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const startseite = (await getEntry('startseite', 'startseite'))!.data;
 ---
 <Base title="Tischlerei Holzwerk: Möbel nach Maß">
   <h1>Tischlerei Holzwerk: Möbel nach Maß</h1>
   <p>Wir sind eine kleine Tischlerei und bauen Möbel, die genau zu Ihrem Raum passen. Vom Einbauschrank über neue Küchenfronten bis zum Massivholztisch fertigen wir alles in unserer eigenen Werkstatt. Gutes Holz, saubere Verarbeitung und ein fester Preis vorab.</p>
-  <img class="titel" src={`${base}/bilder/werkstatt-neu.jpg`} alt="Tischler schiebt ein Brett aus Nussholz über einen Maschinentisch, auf dem Boden liegen Hobelspäne" width="1600" height="1068" />
+  <img class="titel" src={`${base}${startseite.titelbild}`} alt={startseite.titelbild_alt} />
   <a class="knopf" href={`${base}/leistungen/`}>Leistungen ansehen</a>
 </Base>
