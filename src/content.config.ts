@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const leistungen = defineCollection({
@@ -20,4 +20,14 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { leistungen, blog };
+const startseite = defineCollection({
+  loader: file('./src/content/startseite/startseite.json', {
+    parser: (text) => ({ startseite: JSON.parse(text) }),
+  }),
+  schema: z.object({
+    titelbild: z.string(),
+    titelbild_alt: z.string(),
+  }),
+});
+
+export const collections = { leistungen, blog, startseite };

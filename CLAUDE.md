@@ -9,7 +9,9 @@ Das ist die Website der Tischlerei Holzwerk. Sie wird mit Astro gebaut und bei j
 | **Preise und Leistungen** | `src/content/leistungen/*.md`. Eine Datei pro Leistung. Der Preis steht oben im Kopfbereich als `preis: ab 2.400 €`, darunter die Beschreibung. `reihenfolge` bestimmt die Reihenfolge auf der Seite. |
 | **Blogbeiträge** | `src/content/blog/*.md`. Kopfbereich: `title`, `date` (JJJJ-MM-TT), `draft`. Mit `draft: true` ist ein Beitrag ein Entwurf und wird nicht veröffentlicht. Zum Veröffentlichen auf `draft: false` setzen. |
 | **Bilder** | `public/bilder/`. `werkstatt.jpg` ist das Titelbild der Startseite, `werkstatt-neu.jpg` liegt als Ersatz bereit. Eingebunden werden sie mit `${base}/bilder/<dateiname>`. |
-| **Startseite (Text, Titelbild, Knopf)** | `src/pages/index.astro` |
+| **Titelbild der Startseite** | `src/content/startseite/startseite.json` (Bildpfad + Beschreibung), wird in `src/pages/index.astro` gelesen |
+| **Startseite (Text, Knopf)** | `src/pages/index.astro` |
+| **Editor (Sveltia CMS)** | `public/admin/` (`index.html`, `config.yml`), erreichbar unter `/tischlerei-astro-test/admin/`. Schreibt direkt nach `main`. Neue Felder in den Inhaltsdateien auch in `config.yml` ergänzen. |
 | **Über uns** | `src/pages/ueber-uns.astro` |
 | **Aussehen (Farben, Schrift), Menü, Fußzeile** | `src/layouts/Base.astro` |
 
