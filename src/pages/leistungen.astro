@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { render } from 'astro:content';
+const eintraege = (await getCollection('leistungen')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+const mitInhalt = await Promise.all(eintraege.map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+<Base title="Leistungen – Tischlerei Holzwerk">
+  <h1>Leistungen</h1>
+  {mitInhalt.map(({ e, Content }) => (
+    <section class="karte">
+      <h2>{e.data.title}</h2>
+      <p class="preis">{e.data.preis}</p>
+      <Content />
+    </section>
+  ))}
+</Base>

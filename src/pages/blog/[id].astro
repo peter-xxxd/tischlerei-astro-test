@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const beitraege = await getCollection('blog', ({ data }) => !data.draft);
+  return beitraege.map((b) => ({ params: { id: b.id }, props: { b } }));
+}
+const { b } = Astro.props;
+const { Content } = await render(b);
+---
+<Base title={`${b.data.title} – Tischlerei Holzwerk`}>
+  <h1>{b.data.title}</h1>
+  <p class="datum">{b.data.date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+  <Content />
+</Base>
